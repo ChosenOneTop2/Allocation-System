@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Nigeria Education Allocation System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-emblem">🦅</div>
+        <span class="brand-title">NIGERIA EDUCATION ALLOCATION SYSTEM</span>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-user">
+          <div class="avatar">A</div>
+          <span>Admin ▾</span>
+        </div>
+        <span class="topbar-divider">|</span>
+        <span class="ministry-badge">Federal Ministry ▾</span>
+      </div>
+    </header>
+
+    
+    <div class="layout">
+      
+      <aside class="sidebar">
+        
+        <nav class="sidebar-nav">
+          <a class="nav-item active" onclick="showPage('dashboard', this)">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"
+              />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-item" onclick="showPage('schools', this)">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 3L1 9l4 2.18V17l7 4 7-4v-5.82L23 9 12 3zm6 12.99l-6 3.44-6-3.44V13l6 3.41L18 13v2.99z"
+              />
+            </svg>
+            <span>Schools</span>
+          </a>
+          <a class="nav-item" onclick="showPage('resources', this)">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"
+              />
+            </svg>
+            <span>Resource Types</span>
+          </a>
+          <a class="nav-item" onclick="showPage('cycles', this)">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"
+              />
+            </svg>
+            <span>Allocation Cycles</span>
+          </a>
+        </nav>
+
+        
+        <div class="sidebar-divider"></div>
+
+        
+        <nav class="sidebar-nav">
+          <a class="nav-item" onclick="showPage('policy', this)">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"
+              />
+            </svg>
+            <span>Policy Settings</span>
+          </a>
+          <a class="nav-item" onclick="showPage('reports', this)">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"
+              />
+            </svg>
+            <span>Reports</span>
+          </a>
+        </nav>
+      </aside>
+
+      
+      <div class="main">
+        <div class="content">
+          
+          <div class="page active" id="page-dashboard">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-orange">🏫</div>
+                <div class="kpi-info">
+                  <div class="kpi-label">Total Schools</div>
+                  <div class="kpi-value" id="kpi-total-schools">1,520</div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-blue">🏗️</div>
+                <div class="kpi-info">
+                  <div class="kpi-label">Under Construction</div>
+                  <div class="kpi-value" id="kpi-under-construction">124</div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-teal">👩‍🎓</div>
+                <div class="kpi-info">
+                  <div class="kpi-label">Female Students Needing Hostels</div>
+                  <div class="kpi-value">3,450</div>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-icon kpi-indigo">💰</div>
+                <div class="kpi-info">
+                  <div class="kpi-label">Current Allocation Budget</div>
+                  <div class="kpi-value" id="kpi-budget">₦1,200,000,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row2">
+              <div class="card">
+                <div class="card-header">Resource Allocation Summary</div>
+                <div class="card-body">
+                  <div class="donut-wrap">
+                    <canvas id="donutChart" class="donut-canvas"></canvas>
+                    <div class="donut-legend">
+                      <div class="legend-item">
+                        <span
+                          class="legend-dot"
+                          style="background: #1b4d35"
+                        ></span
+                        ><span>Infrastructure</span
+                        ><span class="legend-pct">38%</span>
+                      </div>
+                      <div class="legend-item">
+                        <span
+                          class="legend-dot"
+                          style="background: #2e8b57"
+                        ></span
+                        ><span>Personnel</span
+                        ><span class="legend-pct">28%</span>
+                      </div>
+                      <div class="legend-item">
+                        <span
+                          class="legend-dot"
+                          style="background: #52c97a"
+                        ></span
+                        ><span>Equipment</span
+                        ><span class="legend-pct">21%</span>
+                      </div>
+                      <div class="legend-item">
+                        <span
+                          class="legend-dot"
+                          style="background: #b7edc9"
+                        ></span
+                        ><span>Funding</span><span class="legend-pct">8%</span>
+                      </div>
+                      <div class="legend-item">
+                        <span
+                          class="legend-dot"
+                          style="background: #d8f7e2"
+                        ></span
+                        ><span>Other</span><span class="legend-pct">5%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">Schools Development Status</div>
+                <div class="card-body">
+                  <canvas id="barChart" class="bar-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="row3">
+              <div class="card">
+                <div class="card-header">
+                  Priority Schools for Allocation
+                  <span class="badge bdg-soft">Live</span>
+                </div>
+                <div class="card-body" style="padding: 0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>School</th>
+                        <th>State</th>
+                        <th>Development Phase</th>
+                        <th>Needs</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="school-name">Unity Secondary School</td>
+                        <td>Rivers</td>
+                        <td>
+                          <span class="badge bdg-mid">Under Construction</span>
+                        </td>
+                        <td>
+                          <span class="needs-tag">Female Hostels Needed</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="school-name">Grace Girls College</td>
+                        <td>Rivers</td>
+                        <td>
+                          <span class="badge bdg-mid">Under Construction</span>
+                        </td>
+                        <td>
+                          <span class="needs-tag">Female Hostels Needed</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="school-name">Future Polytechnic</td>
+                        <td>Rivers</td>
+                        <td>
+                          <span class="badge bdg-mid">Under Construction</span>
+                        </td>
+                        <td>
+                          <span class="needs-tag">Female Hostels Needed</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="school-name">Federal Science Academy</td>
+                        <td>Lagos</td>
+                        <td><span class="badge bdg-dark">Operational</span></td>
+                        <td>
+                          <span class="needs-tag">Lab Equipment Needed</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="school-name">Kaduna Girls Sec. School</td>
+                        <td>Kaduna</td>
+                        <td><span class="badge bdg-light">Proposed</span></td>
+                        <td><span class="needs-tag">Funding Needed</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card cycle-card" style="padding: 0">
+                <div class="cycle-header">
+                  2024 Q2 Allocation
+                  <div class="cycle-dots">
+                    <div class="cycle-dot active"></div>
+                    <div class="cycle-dot"></div>
+                    <div class="cycle-dot"></div>
+                  </div>
+                </div>
+                <div class="cycle-section-label">Current Allocation Cycle</div>
+                <div class="cycle-body">
+                  <div class="cycle-row">
+                    <span class="lbl">Total Budget:</span
+                    ><span class="val">₦1,200,000,000</span>
+                  </div>
+                  <div class="cycle-row">
+                    <span class="lbl">Start Date:</span
+                    ><span class="val">Apr 01, 2024</span>
+                  </div>
+                  <div class="cycle-row">
+                    <span class="lbl">End Date:</span
+                    ><span class="val">Jun 30, 2024</span>
+                  </div>
+                  <button class="run-btn" onclick="runAllocation()">
+                    🚀 Run Allocation
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row2">
+              <div class="card">
+                <div class="card-header">Recent Allocation Decisions</div>
+                <div class="card-body" style="padding: 0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>School</th>
+                        <th>Resource Allocated</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="school-name">Bright Minds College</td>
+                        <td>
+                          <span class="badge bdg-dark">Female Hostels</span>
+                        </td>
+                        <td class="amount-col">₦25,000,000</td>
+                        <td class="date-col">Apr 10, 2024</td>
+                      </tr>
+                      <tr>
+                        <td class="school-name">Federal Tech School</td>
+                        <td>
+                          <span class="badge bdg-mid"
+                            >Science Lab Equipment</span
+                          >
+                        </td>
+                        <td class="amount-col">₦18,000,000</td>
+                        <td class="date-col">Apr 05, 2024</td>
+                      </tr>
+                      <tr>
+                        <td class="school-name">Hillside High School</td>
+                        <td>
+                          <span class="badge bdg-light"
+                            >Special Education Grant</span
+                          >
+                        </td>
+                        <td class="amount-col">₦12,000,000</td>
+                        <td class="date-col">Apr 02, 2024</td>
+                      </tr>
+                      <tr>
+                        <td class="school-name">Model Secondary School</td>
+                        <td>
+                          <span class="badge bdg-mid"
+                            >Infrastructure Grant</span
+                          >
+                        </td>
+                        <td class="amount-col">₦32,500,000</td>
+                        <td class="date-col">Mar 28, 2024</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">Equity Analysis</div>
+                <div class="card-body">
+                  <div class="equity-grid">
+                    <div class="equity-stat">
+                      <span class="equity-icon">🏘️</span>
+                      <div>
+                        <div class="equity-lbl">Rural Schools Supported</div>
+                        <div class="equity-val">430</div>
+                      </div>
+                    </div>
+                    <div class="equity-stat">
+                      <span class="equity-icon">🏠</span>
+                      <div>
+                        <div class="equity-lbl">Girls' Hostels Allocated</div>
+                        <div class="equity-val">150</div>
+                      </div>
+                    </div>
+                    <div class="equity-stat">
+                      <span class="equity-icon">🔬</span>
+                      <div>
+                        <div class="equity-lbl">STEM Programs Funded</div>
+                        <div class="equity-val">85</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="page" id="page-schools">
+            <div class="page-header">
+              <div class="page-title">Schools Registry</div>
+              <div class="page-subtitle">
+                Manage all registered educational institutions
+              </div>
+            </div>
+            <div class="toolbar">
+              <div class="search-box">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#888"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input
+                  type="text"
+                  placeholder="Search schools..."
+                  id="school-search"
+                  oninput="filterSchools()"
+                />
+              </div>
+              <select
+                class="filter-select"
+                id="state-filter"
+                onchange="filterSchools()"
+              >
+                <option value="">All States</option>
+                <option>Lagos</option>
+                <option>Rivers</option>
+                <option>Abuja</option>
+                <option>Kano</option>
+                <option>Kaduna</option>
+                <option>Ogun</option>
+                <option>Enugu</option>
+              </select>
+              <select
+                class="filter-select"
+                id="phase-filter"
+                onchange="filterSchools()"
+              >
+                <option value="">All Phases</option>
+                <option>Proposed</option>
+                <option>Under Construction</option>
+                <option>Operational</option>
+                <option>Over Capacity</option>
+              </select>
+              <button class="btn-primary" onclick="openAddSchool()">
+                + Add School
+              </button>
+              <button class="btn-secondary">📥 Export</button>
+            </div>
+            <div class="card">
+              <div class="card-body" style="padding: 0">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>School Name</th>
+                      <th>State</th>
+                      <th>LGA</th>
+                      <th>Type</th>
+                      <th>Phase</th>
+                      <th>Capacity</th>
+                      <th>Female Students</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="schools-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="page" id="page-resources">
+            <div class="page-header">
+              <div class="page-title">Resource Types</div>
+              <div class="page-subtitle">
+                Define and manage allocatable resource categories
+              </div>
+            </div>
+            <div class="toolbar">
+              <div style="flex: 1"></div>
+              <button class="btn-primary" onclick="openModal('modal-resource')">
+                + Add Resource Type
+              </button>
+            </div>
+            <div class="resource-grid" id="resource-grid"></div>
+          </div>
+
+          
+          <div class="page" id="page-cycles">
+            <div class="page-header">
+              <div class="page-title">Allocation Cycles</div>
+              <div class="page-subtitle">
+                Track and manage budget allocation cycles
+              </div>
+            </div>
+            <div class="toolbar">
+              <div style="flex: 1"></div>
+              <button class="btn-primary" onclick="openModal('modal-cycle')">
+                + New Cycle
+              </button>
+            </div>
+            <div class="cycles-list" id="cycles-list"></div>
+          </div>
+
+          
+          <div class="page" id="page-policy">
+            <div class="page-header">
+              <div class="page-title">Policy Settings</div>
+              <div class="page-subtitle">
+                Configure allocation rules and equity targets
+              </div>
+            </div>
+            <div class="row2">
+              <div class="card">
+                <div class="card-header">Equity Weightings</div>
+                <div class="card-body">
+                  <div class="form-group range-group">
+                    <label>Rural Schools Priority Weight</label>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="40"
+                      oninput="
+                        this.nextElementSibling.textContent = this.value + '%'
+                      "
+                    />
+                    <span class="range-val">40%</span>
+                  </div>
+                  <div class="form-group range-group">
+                    <label>Girls' Education Weighting</label>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="35"
+                      oninput="
+                        this.nextElementSibling.textContent = this.value + '%'
+                      "
+                    />
+                    <span class="range-val">35%</span>
+                  </div>
+                  <div class="form-group range-group">
+                    <label>STEM Programs Weighting</label>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="25"
+                      oninput="
+                        this.nextElementSibling.textContent = this.value + '%'
+                      "
+                    />
+                    <span class="range-val">25%</span>
+                  </div>
+                  <button
+                    class="btn-primary"
+                    style="margin-top: 10px"
+                    onclick="notify('Policy weights saved!')"
+                  >
+                    Save Weights
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">Allocation Rules</div>
+                <div class="card-body">
+                  <div class="form-group" style="margin-bottom: 14px">
+                    <label>Min Female Students for Hostel Eligibility</label>
+                    <input type="number" value="50" />
+                  </div>
+                  <div class="form-group" style="margin-bottom: 14px">
+                    <label>Max Allocation per School per Cycle (₦)</label>
+                    <input type="number" value="50000000" />
+                  </div>
+                  <div class="form-group" style="margin-bottom: 14px">
+                    <label>Development Phase Requirement</label>
+                    <select>
+                      <option>All Phases</option>
+                      <option>Under Construction</option>
+                      <option>Operational</option>
+                    </select>
+                  </div>
+                  <button
+                    class="btn-primary"
+                    onclick="notify('Allocation rules updated!')"
+                  >
+                    Save Rules
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="page" id="page-reports">
+            <div class="page-header">
+              <div class="page-title">Reports & Analytics</div>
+              <div class="page-subtitle">
+                Generate insights from allocation data
+              </div>
+            </div>
+            <div class="reports-grid">
+              <div class="report-card">
+                <div class="report-icon">📊</div>
+                <div class="report-title">Allocation Summary Report</div>
+                <div class="report-desc">
+                  Full breakdown of resources allocated across all schools and
+                  cycles.
+                </div>
+                <button
+                  class="report-btn"
+                  onclick="notify('Generating Allocation Summary...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+              <div class="report-card">
+                <div class="report-icon">🏘️</div>
+                <div class="report-title">Rural Schools Equity Report</div>
+                <div class="report-desc">
+                  Analysis of allocations to rural and underserved schools.
+                </div>
+                <button
+                  class="report-btn"
+                  onclick="notify('Generating Rural Equity Report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+              <div class="report-card">
+                <div class="report-icon">👩‍🎓</div>
+                <div class="report-title">Girls' Education Progress Report</div>
+                <div class="report-desc">
+                  Track hostel allocations and female enrolment impact.
+                </div>
+                <button
+                  class="report-btn"
+                  onclick="notify('Generating Girls Education Report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+              <div class="report-card">
+                <div class="report-icon">🔬</div>
+                <div class="report-title">STEM Funding Report</div>
+                <div class="report-desc">
+                  STEM program funding distribution and outcomes by state.
+                </div>
+                <button
+                  class="report-btn"
+                  onclick="notify('Generating STEM Report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+              <div class="report-card">
+                <div class="report-icon">🗺️</div>
+                <div class="report-title">State-by-State Distribution</div>
+                <div class="report-desc">
+                  Geographic breakdown of all resource allocations by state.
+                </div>
+                <button
+                  class="report-btn"
+                  onclick="notify('Generating State Report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+              <div class="report-card">
+                <div class="report-icon">💹</div>
+                <div class="report-title">Budget Utilization Report</div>
+                <div class="report-desc">
+                  Budget vs actuals across allocation cycles and resource types.
+                </div>
+                <button
+                  class="report-btn"
+                  onclick="notify('Generating Budget Report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+
+    
+    <div class="modal-overlay" id="modal-school">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">Add New School</span
+          ><button class="modal-close" onclick="closeModal('modal-school')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>School Name</label
+              ><input
+                type="text"
+                placeholder="e.g. Unity Secondary School"
+                id="s-name"
+              />
+            </div>
+            <div class="form-group">
+              <label>School Type</label
+              ><select id="s-type">
+                <option>Secondary</option>
+                <option>Primary</option>
+                <option>Polytechnic</option>
+                <option>University</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>State</label
+              ><select id="s-state">
+                <option>Rivers</option>
+                <option>Lagos</option>
+                <option>Abuja</option>
+                <option>Kano</option>
+                <option>Kaduna</option>
+                <option>Ogun</option>
+                <option>Enugu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>LGA</label
+              ><input
+                type="text"
+                placeholder="Local Government Area"
+                id="s-lga"
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Development Phase</label
+              ><select id="s-phase">
+                <option>Proposed</option>
+                <option>Under Construction</option>
+                <option>Operational</option>
+                <option>Over Capacity</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Total Capacity</label
+              ><input type="number" placeholder="500" id="s-cap" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Location Type</label>
+              <select id="s-rural">
+                <option value="false">Urban</option>
+                <option value="true">Rural</option>
+              </select>
+            </div>
+            <div class="form-group" style="justify-content:flex-end;gap:14px;flex-direction:row;align-items:center;padding-top:20px">
+              <label style="display:flex;align-items:center;gap:6px;text-transform:none;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="s-elec" checked style="width:15px;height:15px"> Electricity
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;text-transform:none;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="s-inet" style="width:15px;height:15px"> Internet
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeModal('modal-school')">
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="addSchool()">Save School</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-resource">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">Add Resource Type</span
+          ><button class="modal-close" onclick="closeModal('modal-resource')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group" style="margin-bottom: 14px">
+            <label>Resource Name</label
+            ><input type="text" placeholder="e.g. Female Hostel Block" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category</label
+              ><select>
+                <option>Infrastructure</option>
+                <option>Personnel</option>
+                <option>Equipment</option>
+                <option>Funding</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Unit Cost (₦)</label
+              ><input type="number" placeholder="25000000" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 14px">
+            <label>Description</label
+            ><textarea
+              rows="3"
+              placeholder="Describe this resource type..."
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeModal('modal-resource')">
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="addResource()">
+            Save Resource
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-cycle">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">New Allocation Cycle</span
+          ><button class="modal-close" onclick="closeModal('modal-cycle')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group" style="margin-bottom: 14px">
+            <label>Cycle Name</label
+            ><input type="text" placeholder="e.g. 2024 Q3 Allocation" id="c-name" />
+          </div>
+          <div class="form-group" style="margin-bottom: 14px">
+            <label>Resource Type</label>
+            <select id="c-resource"><option value="">— Select Resource Type —</option></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Date</label><input type="date" id="c-start" />
+            </div>
+            <div class="form-group">
+              <label>End Date</label><input type="date" id="c-end" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Total Budget (₦)</label
+              ><input type="number" placeholder="1200000000" id="c-budget" />
+            </div>
+            <div class="form-group">
+              <label>Number of States</label>
+              <input type="number" placeholder="36" id="c-states" value="36" min="1" max="36" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeModal('modal-cycle')">
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="addCycle()">Create Cycle</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notif" id="notif"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

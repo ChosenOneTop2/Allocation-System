@@ -183,6 +183,14 @@ body {
 .page { display: none; }
 .page.active { display: block; }
 
+#page-schools,
+#page-resources,
+#page-cycles,
+#page-policy,
+#page-reports {
+  padding: 0 32px;
+}
+
 .page-header { margin-bottom: 18px; }
 .page-title   { font-size: 18px; font-weight: 600; color: var(--text); }
 .page-subtitle { font-size: 13px; color: var(--text-light); margin-top: 2px; font-weight: 400; }

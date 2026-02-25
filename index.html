@@ -11,8 +11,9 @@
     
     <header class="topbar">
       <div class="topbar-left">
-        <div class="brand-emblem">🦅</div>
+        <img src="Nigeria-03.png" alt="Nigeria Flag" class="brand-emblem">
         <span class="brand-title">NIGERIA EDUCATION ALLOCATION SYSTEM</span>
+        <span id="api-status" style="margin-left:12px;font-size:11px;padding:3px 8px;border-radius:12px;background:rgba(255,165,0,0.15);color:#ff9800;font-weight:500;">Loading API...</span>
       </div>
       <div class="topbar-right">
         <div class="topbar-user">
@@ -98,28 +99,28 @@
                 <div class="kpi-icon kpi-orange">🏫</div>
                 <div class="kpi-info">
                   <div class="kpi-label">Total Schools</div>
-                  <div class="kpi-value" id="kpi-total-schools">1,520</div>
+                  <div class="kpi-value" id="kpi-total-schools">—</div>
                 </div>
               </div>
               <div class="kpi-card">
                 <div class="kpi-icon kpi-blue">🏗️</div>
                 <div class="kpi-info">
                   <div class="kpi-label">Under Construction</div>
-                  <div class="kpi-value" id="kpi-under-construction">124</div>
+                  <div class="kpi-value" id="kpi-under-construction">—</div>
                 </div>
               </div>
               <div class="kpi-card">
                 <div class="kpi-icon kpi-teal">👩‍🎓</div>
                 <div class="kpi-info">
                   <div class="kpi-label">Female Students Needing Hostels</div>
-                  <div class="kpi-value">3,450</div>
+                  <div class="kpi-value" id="kpi-female-students">—</div>
                 </div>
               </div>
               <div class="kpi-card">
                 <div class="kpi-icon kpi-indigo">💰</div>
                 <div class="kpi-info">
                   <div class="kpi-label">Current Allocation Budget</div>
-                  <div class="kpi-value" id="kpi-budget">₦1,200,000,000</div>
+                  <div class="kpi-value" id="kpi-budget">—</div>
                 </div>
               </div>
             </div>
@@ -132,42 +133,28 @@
                     <canvas id="donutChart" class="donut-canvas"></canvas>
                     <div class="donut-legend">
                       <div class="legend-item">
-                        <span
-                          class="legend-dot"
-                          style="background: #1b4d35"
-                        ></span
-                        ><span>Infrastructure</span
-                        ><span class="legend-pct">38%</span>
+                        <span class="legend-dot" style="background:#1b4d35"></span>
+                        <span>Infrastructure</span><span class="legend-pct" id="lpct-infra">—</span>
                       </div>
                       <div class="legend-item">
-                        <span
-                          class="legend-dot"
-                          style="background: #2e8b57"
-                        ></span
-                        ><span>Personnel</span
-                        ><span class="legend-pct">28%</span>
+                        <span class="legend-dot" style="background:#2e8b57"></span>
+                        <span>Personnel</span><span class="legend-pct" id="lpct-personnel">—</span>
                       </div>
                       <div class="legend-item">
-                        <span
-                          class="legend-dot"
-                          style="background: #52c97a"
-                        ></span
-                        ><span>Equipment</span
-                        ><span class="legend-pct">21%</span>
+                        <span class="legend-dot" style="background:#52c97a"></span>
+                        <span>Equipment</span><span class="legend-pct" id="lpct-equipment">—</span>
                       </div>
                       <div class="legend-item">
-                        <span
-                          class="legend-dot"
-                          style="background: #b7edc9"
-                        ></span
-                        ><span>Funding</span><span class="legend-pct">8%</span>
+                        <span class="legend-dot" style="background:#74d99a"></span>
+                        <span>Funding</span><span class="legend-pct" id="lpct-funding">—</span>
                       </div>
                       <div class="legend-item">
-                        <span
-                          class="legend-dot"
-                          style="background: #d8f7e2"
-                        ></span
-                        ><span>Other</span><span class="legend-pct">5%</span>
+                        <span class="legend-dot" style="background:#b7edc9"></span>
+                        <span>ICT</span><span class="legend-pct" id="lpct-ict">—</span>
+                      </div>
+                      <div class="legend-item">
+                        <span class="legend-dot" style="background:#d8f7e2"></span>
+                        <span>Other</span><span class="legend-pct" id="lpct-other">—</span>
                       </div>
                     </div>
                   </div>
@@ -197,59 +184,16 @@
                         <th>Needs</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <tr>
-                        <td class="school-name">Unity Secondary School</td>
-                        <td>Rivers</td>
-                        <td>
-                          <span class="badge bdg-mid">Under Construction</span>
-                        </td>
-                        <td>
-                          <span class="needs-tag">Female Hostels Needed</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="school-name">Grace Girls College</td>
-                        <td>Rivers</td>
-                        <td>
-                          <span class="badge bdg-mid">Under Construction</span>
-                        </td>
-                        <td>
-                          <span class="needs-tag">Female Hostels Needed</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="school-name">Future Polytechnic</td>
-                        <td>Rivers</td>
-                        <td>
-                          <span class="badge bdg-mid">Under Construction</span>
-                        </td>
-                        <td>
-                          <span class="needs-tag">Female Hostels Needed</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="school-name">Federal Science Academy</td>
-                        <td>Lagos</td>
-                        <td><span class="badge bdg-dark">Operational</span></td>
-                        <td>
-                          <span class="needs-tag">Lab Equipment Needed</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="school-name">Kaduna Girls Sec. School</td>
-                        <td>Kaduna</td>
-                        <td><span class="badge bdg-light">Proposed</span></td>
-                        <td><span class="needs-tag">Funding Needed</span></td>
-                      </tr>
+                    <tbody id="priority-schools-tbody">
+                      <tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-light)">Loading…</td></tr>
                     </tbody>
                   </table>
                 </div>
               </div>
 
-              <div class="card cycle-card" style="padding: 0">
+              <div class="card cycle-card" style="padding: 0" id="active-cycle-card">
                 <div class="cycle-header">
-                  2024 Q2 Allocation
+                  <span id="active-cycle-name">No Active Cycle</span>
                   <div class="cycle-dots">
                     <div class="cycle-dot active"></div>
                     <div class="cycle-dot"></div>
@@ -260,15 +204,15 @@
                 <div class="cycle-body">
                   <div class="cycle-row">
                     <span class="lbl">Total Budget:</span
-                    ><span class="val">₦1,200,000,000</span>
+                    ><span class="val" id="active-cycle-budget">—</span>
                   </div>
                   <div class="cycle-row">
                     <span class="lbl">Start Date:</span
-                    ><span class="val">Apr 01, 2024</span>
+                    ><span class="val" id="active-cycle-start">—</span>
                   </div>
                   <div class="cycle-row">
                     <span class="lbl">End Date:</span
-                    ><span class="val">Jun 30, 2024</span>
+                    ><span class="val" id="active-cycle-end">—</span>
                   </div>
                   <button class="run-btn" onclick="runAllocation()">
                     🚀 Run Allocation
@@ -290,45 +234,8 @@
                         <th>Date</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <tr>
-                        <td class="school-name">Bright Minds College</td>
-                        <td>
-                          <span class="badge bdg-dark">Female Hostels</span>
-                        </td>
-                        <td class="amount-col">₦25,000,000</td>
-                        <td class="date-col">Apr 10, 2024</td>
-                      </tr>
-                      <tr>
-                        <td class="school-name">Federal Tech School</td>
-                        <td>
-                          <span class="badge bdg-mid"
-                            >Science Lab Equipment</span
-                          >
-                        </td>
-                        <td class="amount-col">₦18,000,000</td>
-                        <td class="date-col">Apr 05, 2024</td>
-                      </tr>
-                      <tr>
-                        <td class="school-name">Hillside High School</td>
-                        <td>
-                          <span class="badge bdg-light"
-                            >Special Education Grant</span
-                          >
-                        </td>
-                        <td class="amount-col">₦12,000,000</td>
-                        <td class="date-col">Apr 02, 2024</td>
-                      </tr>
-                      <tr>
-                        <td class="school-name">Model Secondary School</td>
-                        <td>
-                          <span class="badge bdg-mid"
-                            >Infrastructure Grant</span
-                          >
-                        </td>
-                        <td class="amount-col">₦32,500,000</td>
-                        <td class="date-col">Mar 28, 2024</td>
-                      </tr>
+                    <tbody id="recent-decisions-tbody">
+                      <tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-light)">Loading…</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -341,23 +248,24 @@
                     <div class="equity-stat">
                       <span class="equity-icon">🏘️</span>
                       <div>
-                        <div class="equity-lbl">Rural Schools Supported</div>
-                        <div class="equity-val">430</div>
+                        <div class="equity-lbl">Rural Schools</div>
+                        <div class="equity-val" id="eq-rural">—</div>
                       </div>
                     </div>
                     <div class="equity-stat">
-                      <span class="equity-icon">🏠</span>
+                      <span class="equity-icon">⚡</span>
                       <div>
-                        <div class="equity-lbl">Girls' Hostels Allocated</div>
-                        <div class="equity-val">150</div>
+                        <div class="equity-lbl">Has Electricity</div>
+                        <div class="equity-val" id="eq-elec">—</div>
                       </div>
                     </div>
                     <div class="equity-stat">
-                      <span class="equity-icon">🔬</span>
+                      <span class="equity-icon">🌐</span>
                       <div>
-                        <div class="equity-lbl">STEM Programs Funded</div>
-                        <div class="equity-val">85</div>
+                        <div class="equity-lbl">Has Internet</div>
+                        <div class="equity-val" id="eq-inet">—</div>
                       </div>
+                    </div>
                     </div>
                   </div>
                 </div>
